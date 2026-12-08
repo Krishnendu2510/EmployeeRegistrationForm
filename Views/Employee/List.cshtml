@@ -1,0 +1,54 @@
+﻿@model IEnumerable<EmployeeRegistration.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<h2>Registered Employees</h2>
+
+<p>
+    <a asp-controller="Employee" asp-action="Register">
+        Register New Employee
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.PhotoPath))
+                    {
+                        <img src="@item.PhotoPath"
+                             width="70"
+                             height="70"
+                             style="object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <span>No Photo</span>
+                    }
+                </td>
+
+                <td>@item.Name</td>
+                <td>@item.Gender</td>
+                <td>@item.Department</td>
+            </tr>
+        }
+    </tbody>
+
+</table>

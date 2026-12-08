@@ -1,0 +1,15 @@
+
+# Build files
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Local configuration
+appsettings.Development.json
+
+# Temporary files
+*.log
